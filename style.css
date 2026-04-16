@@ -1,0 +1,111 @@
+body 
+{
+    margin: 0;
+    height: 100vh;
+    background: url("uno.gif") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    position: relative;
+}
+
+body::before 
+{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+}
+
+.container 
+{
+    position: relative;
+    z-index: 1;
+    color: white;
+    text-align: center;
+    width: 80%;
+}
+
+#mensaje 
+{
+    font-size: 40px; 
+    margin-bottom: 24px;
+}
+
+#texto p 
+{
+    margin-bottom: 24px;
+    font-size: 26px;   
+    line-height: 1.8;  
+}
+
+#finalTexto p 
+{
+    margin-bottom: 28px;
+    font-size: 30px;   
+    line-height: 1.9;
+}
+
+.final-screen 
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    opacity: 0;
+    transition: opacity 2s ease;
+    z-index: 10;
+}
+
+.final-screen.show {
+    opacity: 1;
+}
+
+.glow 
+{
+    color: #ff4d6d;
+    text-shadow: 
+        0 0 5px #ff4d6d,
+        0 0 10px #ff4d6d,
+        0 0 20px #ff1e4d,
+        0 0 40px #ff1e4d;
+}
+
+.star 
+{
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    animation: float 4s linear forwards;
+    z-index: 5;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+.heart 
+{
+    position: fixed;
+    top: -10px;
+    animation: caer 4s linear forwards;
+    z-index: 20;
+}
+
+@keyframes caer {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(100vh); opacity: 0; }
+}
